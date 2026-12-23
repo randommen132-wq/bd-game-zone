@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d20">
+<title>BD GAME ZONE 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d20;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#111b38;padding:16px;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:10
+}
+.logo{color:#32eaff;font-size:19px;font-weight:bold}
+button{
+ border:0;border-radius:10px;padding:12px 16px;
+ background:#00dfff;color:#061020;
+ font-weight:bold;cursor:pointer;margin:4px
+}
+input{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #344568;border-radius:9px;
+ background:#111b35;color:white
+}
+.card{
+ background:linear-gradient(145deg,#19284b,#10172d);
+ border:1px solid #283c64;border-radius:16px;
+ padding:18px;margin:12px 0;
+ box-shadow:0 7px 18px #0005
+}
+.container{max-width:950px;margin:auto;padding:14px}
+h2{color:#39eaff}
+h3{color:#a9dcff}
+small{color:#aebbd7}
+.page{display:none}
+.active{display:block}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.game{
+ text-align:center;padding:20px 8px;
+ background:linear-gradient(145deg,#273e70,#121b37);
+ border-radius:15px;box-shadow:0 7px 0 #070c1c;
+}
+.game span{font-size:43px}
+.game button{width:90%}
+.hero{
+ text-align:center;padding:28px 12px;
+ background:linear-gradient(130deg,#173c69,#48266e);
+ border-radius:18px;margin-bottom:20px
+}
+.hero h1{color:#41eaff;font-size:29px}
+.stat{font-size:28px;color:#00ffb0;font-weight:bold}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu button{font-size:12px;padding:10px}
+.secondary{background:#273a60;color:white}
+.red{background:#ff5368;color:white}
+.green{background:#00ca89;color:#061020}
+.banner{
+ text-align:center;padding:20px;
+ border:1px dashed #6c8ebc;border-radius:12px;
+ background:#131e39
+}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #344568;
+text-align:left;font-size:13px}
+footer{text-align:center;color:#8c9bb8;padding:25px}
+#message{color:#ffca65;min-height:20px}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🎮 BD GAME ZONE</div>
+ <div id="headerUser">GUEST</div>
+</header>
+
+<div class="container">
+
+<!-- AUTH -->
+<section id="auth" class="page active">
+ <div class="hero">
+  <h1>BD GAME ZONE 2.0</h1>
+  <p>বাংলাদেশের Gaming Universe 🇧🇩</p>
+  <h3>PLAY • ENJOY • COMPETE</h3>
+ </div>
+
+ <div class="card">
+  <h2>🔐 Login</h2>
+  <input id="loginEmail" type="email" placeholder="Email">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button onclick="login()">LOGIN</button>
+  <p id="message"></p>
+  <hr>
+  <h2>📝 Register</h2>
+  <input id="regName" placeholder="Your Name">
+  <input id="regEmail" type="email" placeholder="Email">
+  <input id="regPass" type="password" placeholder="Password (minimum 8 characters)">
+  <button class="green" onclick="register()">CREATE ACCOUNT</button>
+  <p><small>Demo account only. Do not use a real password.</small></p>
+ </div>
+
+ <div class="card">
+  <h3>Admin Preview</h3>
+  <p>Admin interface দেখার জন্য:</p>
+  <button class="secondary" onclick="adminPreview()">OPEN ADMIN DEMO</button>
+ </div>
+</section>
+
+<!-- PLAYER DASHBOARD -->
+<section id="dashboard" class="page">
+ <div class="menu">
+  <button onclick="show('dashboard')">HOME</button>
+  <button onclick="show('games')">GAMES</button>
+  <button onclick="show('leaderboard')">RANKING</button>
+  <button onclick="logout()">LOGOUT</button>
+ </div>
+
+ <div class="hero">
+  <h1>WELCOME TO BD GAME ZONE</h1>
+  <p id="welcome"></p>
+  <div class="stat" id="myScore">0</div>
+  <small>YOUR TOTAL POINTS</small>
+ </div>
+
+ <div class="card">
+  <h2>📢 Sponsored Advertisement</h2>
+  <div class="banner" id="playerAd">
+   <small>ADVERTISEMENT</small>
+   <h3>Your Brand Here</h3>
+   <p>Sponsored content will appear here.</p>
+  </div>
+ </div>
+
+ <h2>🎮 Featured Games</h2>
+ <div class="grid">
+  <div class="game">
+   <span>🧠</span><h3>Quiz</h3>
+   <button onclick="playQuiz()">PLAY</button>
+  </div>
+  <div class="game">
+   <span>🎯</span><h3>Number</h3>
+   <button onclick="playNumber()">PLAY</button>
+  </div>
+  <div class="game">
+   <span>🚀</span><h3>Rocket Demo</h3>
+   <button onclick="playRocket()">PLAY</button>
+  </div>
+  <div class="game">
+   <span>🏎️</span><h3>Racing</h3>
+   <button onclick="playRace()">PLAY</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>🏆 Top Players</h2>
+  <div id="miniRanking"></div>
+ </div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="page">
+ <button onclick="show('dashboard')" class="secondary">← BACK</button>
+ <h2>🎮 GAME CENTER</h2>
+ <div class="card">
+  <h3>🧠 Quiz Challenge</h3>
+  <p>বাংলাদেশের জাতীয় ফুল কী?</p>
+  <button onclick="answer('শাপলা')">শাপলা</button>
+  <button class="secondary" onclick="answer('গোলাপ')">গোলাপ</button>
+ </div>
+ <div class="card">
+  <h3>🎯 Number Challenge</h3>
+  <p>১ থেকে ৫ এর মধ্যে সঠিক সংখ্যা অনুমান করো।</p>
+  <input id="guess" type="number" min="1" max="5">
+  <button onclick="guessNumber()">SUBMIT</button>
+ </div>
+ <div class="card">
+  <h3>🚀 Rocket Animation Demo</h3>
+  <div style="font-size:55px;text-align:center" id="rocket">🚀</div>
+  <p id="rocketText">Ready?</p>
+  <button onclick="rocketAnimation()">LAUNCH</button>
+ </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="page">
+ <button onclick="show('dashboard')" class="secondary">← BACK</button>
+ <h2>🏆 LEADERBOARD</h2>
+ <div class="card">
+  <table>
+   <thead><tr><th>Rank</th><th>Player</th><th>Points</th></tr></thead>
+   <tbody id="ranking"></tbody>
+  </table>
+  <p><small>এই সংস্করণে শুধু এই ডিভাইসের ডেমো স্কোর দেখা যায়।</small></p>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+ <div class="menu">
+  <button onclick="show('admin')">ADMIN</button>
+  <button onclick="show('dashboard')">PLAYER VIEW</button>
+  <button onclick="show('auth')">EXIT</button>
+ </div>
+
+ <div class="hero">
+  <h1>👑 ADMIN DASHBOARD</h1>
+  <p>BD GAME ZONE Management</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>Total Demo Users</h3>
+   <div class="stat" id="totalUsers">0</div>
+  </div>
+  <div class="card">
+   <h3>Total Points</h3>
+   <div class="stat" id="totalPoints">0</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>📢 Advertisement Manager</h2>
+  <input id="adTitle" placeholder="Advertisement Title">
+  <input id="adText" placeholder="Advertisement Description">
+  <input id="adLink" placeholder="Brand Website URL (optional)">
+  <button onclick="saveAd()">SAVE ADVERTISEMENT</button>
+  <button class="red" onclick="disableAd()">DISABLE AD</button>
+  <p id="adStatus">No advertisement saved</p>
+  <p><small>ডেমোতে শুধু টেক্সট বিজ্ঞাপন। কোনো বিজ্ঞাপন নেটওয়ার্ক যুক্ত নয়।</small></p>
+ </div>
+
+ <div class="card">
+  <h2>👥 Player Management</h2>
+  <div id="userList"></div>
+ </div>
+
+ <div class="card">
+  <h2>⚙️ Game Settings</h2>
+  <label>Demo points per correct answer</label>
+  <input id="pointSetting" type="number" value="10">
+  <button onclick="saveSettings()">SAVE SETTINGS</button>
+ </div>
+
+ <div class="card">
+  <h2>🔒 Security Notice</h2>
+  <p>Admin Preview সবার জন্য উন্মুক্ত। এটি আসল নিরাপদ Admin Login নয়।</p>
+  <p>বাস্তব সংস্করণে Server-side admin authentication প্রয়োজন।</p>
+ </div>
+</section>
+
+</div>
+
+<footer>
+ <h3>BD GAME ZONE 2027 🇧🇩</h3>
+ <p>Play • Learn • Enjoy</p>
+ <small>Virtual points only. No real-money betting.</small>
+</footer>
+
+<script>
+const KEY="bdgz_v2_users";
+const CURRENT="bdgz_v2_current";
+const AD="bdgz_v2_ad";
+
+let users=JSON.parse(localStorage.getItem(KEY)||"[]");
+let current=localStorage.getItem(CURRENT);
+let settings=10;
+
+function saveUsers(){
+ localStorage.setItem(KEY,JSON.stringify(users));
+}
+function me(){
+ return users.find(u=>u.email===current);
+}
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>
+ p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="dashboard")renderDashboard();
+ if(id==="leaderboard")renderRanking();
+ if(id==="admin")renderAdmin();
+}
+function register(){
+ let name=document.getElementById("regName").value.trim();
+ let email=document.getElementById("regEmail").value.trim().toLowerCase();
+ let pass=document.getElementById("regPass").value;
+ if(!name||!email||pass.length<8){
+ alert("Name, valid email and 8-character password required");
+ return;
+ }
+ if(users.some(u=>u.email===email)){
+ alert("Account already exists!");
+ return;
+ }
+ users.push({name,email,pass,score:0});
+ saveUsers();
+ alert("Demo account created! Now login.");
+}
+function login(){
+ let email=document.getElementById("loginEmail").value.trim().toLowerCase();
+ let pass=document.getElementById("loginPass").value;
+ let u=users.find(x=>x.email===email&&x.pass===pass);
+ if(!u){
+ document.getElementById("message").innerText="Login failed!";
+ return;
+ }
+ current=u.email;
+ localStorage.setItem(CURRENT,current);
+ document.getElementById("headerUser").innerText=u.name;
+ show("dashboard");
+}
+function logout(){
+ current=null;
+ localStorage.removeItem(CURRENT);
+ document.getElementById("headerUser").innerText="GUEST";
+ show("auth");
+}
+function addScore(n){
+ let u=me();
+ if(!u)return;
+ u.score+=n;
+ saveUsers();
+ renderDashboard();
+}
+function renderDashboard(){
+ let u=me();
+ if(!u){show("auth");return}
+ document.getElementById("welcome").innerText="Hello, "+u.name+"!";
+ document.getElementById("headerUser").innerText=u.name;
+ document.getElementById("myScore").innerText=u.score;
+ renderMini();
+ renderAd();
+}
+function renderMini(){
+ let sorted=[...users].sort((a,b)=>b.score-a.score).slice(0,3);
+ document.getElementById("miniRanking").innerHTML=
+ sorted.map((u,i)=>`<p>${i+1}. ${escapeHTML(u.name)} — ${u.score}</p>`).join("");
+}
+function renderRanking(){
+ let sorted=[...users].sort((a,b)=>b.score-a.score);
+ document.getElementById("ranking").innerHTML=sorted.map((u,i)=>
+ `<tr><td>${i+1}</td><td>${escapeHTML(u.name)}</td><td>${u.score}</td></tr>`
+ ).join("");
+}
+function answer(a){
+ if(a==="শাপলা"){addScore(settings);alert("Correct! +"+settings+" points");}
+ else alert("Try again!");
+}
+function playQuiz(){show("games")}
+function playNumber(){show("games")}
+function guessNumber(){
+ let n=Number(document.getElementById("guess").value);
+ if(!Number.isInteger(n)||n<1||n>5){alert("Enter 1-5");return}
+ let result=Math.floor(Math.random()*5)+1;
+ if(n===result){addScore(15);alert("Correct! +15 points")}
+ else alert("Correct number: "+result);
+}
+function rocketAnimation(){
+ let el=document.getElementById("rocket");
+ let txt=document.getElementById("rocketText");
+ el.style.transform="translateY(-65px)";
+ txt.innerText="Rocket flying! 🚀";
+ setTimeout(()=>{el.style.transform="translateY(0)";
+ txt.innerText="Demo completed";addScore(5)},900);
+}
+function playRocket(){show("games")}
+function playRace(){
+ alert("Racing game coming soon!");
+}
+function adminPreview(){
+ show("admin");
+}
+function renderAdmin(){
+ document.getElementById("totalUsers").innerText=users.length;
+ document.getElementById("totalPoints").innerText=
+ users.reduce((s,u)=>s+u.score,0);
+ document.getElementById("userList").innerHTML=users.map(u=>
+ `<p>${escapeHTML(u.name)} — ${u.score} points</p>`).join("")||"No users";
+}
+function saveAd(){
+ let title=document.getElementById("adTitle").value.trim();
+ let text=document.getElementById("adText").value.trim();
+ let link=document.getElementById("adLink").value.trim();
+ if(!title||!text){alert("Enter title and description");return}
+ if(link && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(link)){
+ alert("Enter a valid HTTPS website URL");return;
+ }
+ localStorage.setItem(AD,JSON.stringify({title,text,link}));
+ document.getElementById("adStatus").innerText="Advertisement saved!";
+ renderAd();
+}
+function disableAd(){
+ localStorage.removeItem(AD);
+ document.getElementById("adStatus").innerText="Advertisement disabled";
+ renderAd();
+}
+function renderAd(){
+ let ad=JSON.parse(localStorage.getItem(AD)||"null");
+ let box=document.getElementById("playerAd");
+ if(!ad){
+ box.innerHTML="<small>ADVERTISEMENT</small><h3>Your Brand Here</h3>";
+ return;
+ }
+ box.innerHTML="<small>SPONSORED</small><h3>"+
+ escapeHTML(ad.title)+"</h3><p>"+escapeHTML(ad.text)+"</p>"+
+ (ad.link?'<a href="'+escapeHTML(ad.link)+
+ '" target="_blank" rel="noopener">Visit Brand</a>':"");
+}
+function saveSettings(){
+ let v=Number(document.getElementById("pointSetting").value);
+ if(!Number.isInteger(v)||v<1||v>100){alert("Use 1-100");return}
+ settings=v;
+ alert("Demo settings saved");
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+if(current&&me()){
+ show("dashboard");
+}else{
+ show("auth");
+}
+</script>
+</body>
+</html>
+mkdir bd-game-zone
+cd bd-game-zone
+
+npm init -y
+
+npm install @capacitor/core @capacitor/cli
+npm install @capacitor/android
+
+npx cap init "BD GAME ZONE" "com.bdgamezone.app"
+
+mkdir www
+npx cap add android
+npx cap sync
+npx cap open android
